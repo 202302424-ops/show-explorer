@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>📺 Show Explorer</h1>
+        <p>Search for your favorite TV shows</p>
+    </header>
+
+    <main class="container">
+
+        <form id="searchForm" class="search-form">
+            <input type="text" id="searchInput" placeholder="Search for a TV show..." autocomplete="off">
+
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="errorMessage" class="error-message"></p>
+
+        <p id="loadingMessage" class="loading-message">
+            Loading...
+        </p>
+
+        <section id="showsContainer" class="shows-container"></section>
+
+    </main>
+
+    <script type="module" src="main.js"></script>
+
+</body>
+
+</html>
