@@ -5,8 +5,20 @@ export async function safeFetch(url) {
         const response = await fetch(url);
 
         if (!response.ok) {
+            if (response.status === 404) {
+                return Result.failure(
+                    "The requested resource was not found."
+                );
+            }
+
+            if (response.status >= 500) {
+                return Result.failure(
+                    "The server is currently unavailable. Please try again later."
+                );
+            }
+
             return Result.failure(
-                `Request failed with status ${response.status}`
+                `Request failed with status ${response.status}.`
             );
         }
 
@@ -15,7 +27,7 @@ export async function safeFetch(url) {
         return Result.success(data);
     } catch (error) {
         return Result.failure(
-            "Network error. Please check your internet connection."
+            "Unable to connect to the server. Please check your internet connection."
         );
     }
 }
